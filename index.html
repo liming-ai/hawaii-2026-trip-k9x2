@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>夏威夷 5天4晚行程｜2026.12.8 – 12.12</title>
+  <style>
+    :root {
+      --bg: #f6f8f9;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #5a6778;
+      --teal: #0b7a75;
+      --teal-soft: #e6f4f3;
+      --coral: #e05a47;
+      --coral-soft: #fdeeed;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --border: #e5eaef;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: linear-gradient(135deg, #0b7a75 0%, #149690 55%, #2ba89c 100%);
+      color: #fff;
+      padding: 28px 18px 22px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    header p {
+      margin: 0;
+      font-size: 13.5px;
+      opacity: 0.92;
+    }
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 248, 249, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .bar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mode-switch {
+      display: flex;
+      background: #e9eef2;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .mode-btn {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .mode-btn.active {
+      background: #fff;
+      color: var(--teal);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .day-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .day-nav::-webkit-scrollbar { display: none; }
+    .day-nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .day-nav a:hover { border-color: var(--teal); color: var(--teal); }
+    main {
+      max-width: 780px;
+      margin: 14px auto 48px;
+      padding: 0 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .day-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .day-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--teal);
+    }
+    .day-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .item {
+      padding: 10px 0;
+      border-bottom: 1px dashed #edf1f5;
+    }
+    .item:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+    }
+    .time {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--teal);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .time.meal { background: var(--coral); }
+    .time.alert { background: var(--amber); }
+    .name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .transit {
+      margin-top: 6px;
+      font-size: 13px;
+      background: #f3f7f9;
+      border-left: 3px solid var(--teal);
+      padding: 6px 10px;
+      border-radius: 0 8px 8px 0;
+      color: #2c3a4b;
+    }
+    .tip {
+      margin-top: 6px;
+      font-size: 12.5px;
+      background: var(--amber-soft);
+      color: #78350f;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .pill.xhs {
+      background: var(--coral-soft);
+      color: #c53030;
+      border-color: #f9d0cc;
+    }
+    .pill.map {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: #c6e6e3;
+    }
+    .detail-only { display: block; }
+    body.simple .detail-only { display: none; }
+    .xhs-banner {
+      background: linear-gradient(90deg, #fff5f5, #fffaf0);
+      border: 1px solid #f9d6d2;
+    }
+    .xhs-banner h2 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: #b83227;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body class="simple">
+  <header>
+    <h1>🌺 夏威夷 5 天 4 晚行程</h1>
+    <p>2026.12.8（周二）– 12.12（周六）｜欧胡岛 + 大岛火山一日往返</p>
+    <p style="margin-top:4px;font-size:12.5px;opacity:0.85;">入住：Hilton Waikiki Beach Resort &amp; Spa（2500 Kuhio Ave）</p>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="bar-inner">
+      <div class="mode-switch">
+        <button class="mode-btn active" id="btn-simple" onclick="setMode('simple')">极简版（项目 + 正餐）</button>
+        <button class="mode-btn" id="btn-detail" onclick="setMode('detail')">详细版（含交通 &amp; 避雷）</button>
+      </div>
+      <nav class="day-nav">
+        <a href="#day1">Day 1 抵达</a>
+        <a href="#day2">Day 2 自驾UTV</a>
+        <a href="#day3">Day 3 大岛火山</a>
+        <a href="#day4">Day 4 钻石头烟花</a>
+        <a href="#day5">Day 5 返程</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="card xhs-banner">
+      <h2>📕 小红书高赞合集单帖（行前速览）</h2>
+      <div class="links">
+        <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/explore/69ebe1ed000000000f03ac00?xsec_token=ABsrLebKKxgDzJpE76zWO0wCFZGI_IcP8bWhqFp7IaBO4=&xsec_source=pc_search">欧胡岛项目从夯到拉排名（580赞）</a>
+        <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/explore/6ac2d7eb0000000015001360?xsec_token=ABMUPeZHhwHtrfFE3HPwoHBIzKSLzDe9n-UePuaTlSSF4=&xsec_source=pc_search">欧胡+大岛懒人玩法</a>
+        <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/explore/6a2870ec0000000007029109?xsec_token=ABxiah0UhQaPd04LnGXikbUw-aGOsXhq2uoMqMdlX-En8%3D&xsec_source=pc_feed">夏威夷两岛吃住行攻略（716赞）</a>
+      </div>
+    </section>
+
+    <!-- DAY 1 -->
+    <section class="card" id="day1">
+      <div class="day-header">
+        <h2 class="day-title">Day 1｜周二 12/8</h2>
+        <span class="day-tag">抵达 Waikiki</span>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time">15:49</span>
+          <span class="name">抵达 HNL → Waikiki 海滩看日落（17:50）</span>
+        </div>
+        <div class="transit detail-only">
+          🚕 <strong>Uber</strong>：HNL → Hilton Waikiki Beach（<code>2500 Kuhio Ave</code>），周二 H-1 晚高峰约 <strong>40–55 分钟</strong>（预计 17:10–17:40 到店）。<br/>
+          🚶 <strong>步行 5 分钟</strong>：若到店晚，先寄存行李，沿 Liliuokalani Ave 直走到 Kūhiō Beach 看日落。
+        </div>
+        <div class="tip detail-only">
+          💡 Check-in 时合并两笔酒店订单争取不换房，并确认 4 晚 $36 餐饮额度核销规则；落地后在 OpenTable 订好 HIDE Sushi、Han no Daidokoro Waikiki、Monkeypod Kitchen。
+        </div>
+        <div class="links">
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=Hilton+Waikiki+Beach+Resort+%26+Spa+2500+Kuhio+Ave">📍 Hilton 酒店</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=Waikiki%20%E6%97%A5%E8%90%BD&source=web_search_result_notes">📕 Waikiki 日落</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time meal">晚餐 18:30</span>
+          <span class="name">Paia Fish Market Waikiki（夏威夷本地烤鱼）</span>
+        </div>
+        <div class="sub">必点：Blackened / Cajun 本地鲜鱼排（Mahi-Mahi / Ono），分量足不踩雷。</div>
+        <div class="transit detail-only">
+          🚶 <strong>步行 6 分钟</strong>：从酒店沿 Kuhio Ave 直走至 <code>2299 Kuhio Ave</code>（营业至 21:30–22:00）。
+        </div>
+        <div class="links">
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=Paia+Fish+Market+Waikiki+2299+Kuhio+Ave">📍 导航</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=Paia%20Fish%20Market%20%E5%A4%8F%E5%A8%81%E5%A4%B7&source=web_search_result_notes">📕 小红书笔记</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 2 -->
+    <section class="card" id="day2">
+      <div class="day-header">
+        <h2 class="day-title">Day 2｜周三 12/9</h2>
+        <span class="day-tag">欧胡东岸自驾 + UTV + Omakase</span>
+      </div>
+
+      <div class="item detail-only">
+        <div class="item-top">
+          <span class="time">09:00 取车</span>
+          <span class="name">Enterprise Hyatt Centric（2255 Kuhio Ave）</span>
+        </div>
+        <div class="transit">
+          🚶 <strong>步行 7–9 分钟</strong>：08:45 从 Hilton 沿 Kuhio Ave 往西北直走。刷 Venture X（拒柜台保险），确认 19:00 自助还车计费口径。
+        </div>
+        <div class="tip">
+          🎒 <strong>随车必带</strong>：实体驾照、防风外套、<strong>UTV 旧衣鞋 + 干净晚餐换洗衣鞋 + 湿纸巾 + 装脏鞋袋</strong>。
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time">09:30</span>
+          <span class="name">Nuʻuanu Pali Lookout（大风口）→ Byodo-In 平等院（可选）</span>
+        </div>
+        <div class="sub">东岸全景俯瞰 + 日式庭院短停拍照。</div>
+        <div class="transit detail-only">
+          🚗 <strong>自驾</strong>：取车后开 Pali Hwy 约 <strong>20–25 分钟</strong>到大风口（停车 $7 刷卡，停 15–20 分钟，车内不留包）→ 自驾 <strong>20 分钟</strong>到平等院（<code>47-200 Kahekili Hwy</code>，$10/人 + $6/车无现金，逛 30–40 分钟；在公墓园区内，介意可跳过）。
+        </div>
+        <div class="links">
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=Nuuanu+Pali+Lookout">📍 大风口</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=%E5%A4%8F%E5%A8%81%E5%A4%B7%20%E5%A4%A7%E9%A3%8E%E5%8F%A3%20Pali%20Lookout&source=web_search_result_notes">📕 大风口</a>
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=Byodo-In+Temple+47-200+Kahekili+Hwy">📍 平等院</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=%E5%A4%8F%E5%A8%81%E5%A4%B7%20%E5%B9%B3%E7%AD%89%E9%99%A2%20Byodo-In&source=web_search_result_notes">📕 平等院</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time meal">午餐 12:00</span>
+          <span class="name">Kualoa 牧场 Aunty Pat's Café（或 Kahuku 虾饭）</span>
+        </div>
+        <div class="sub">主推直接去牧场吃，零折返最稳；若去 Kahuku 吃虾饭须 <strong>13:00 前掉头</strong>。</div>
+        <div class="transit detail-only">
+          🚗 <strong>自驾</strong>：从平等院沿 Kamehameha Hwy 北上 <strong>20 分钟</strong>直达牧场（Aunty Pat's Café 15:00 关门）；顺路 2 分钟可去 Tropical Farms 免费试吃夏威夷果。不去 Kahuku Farms（周三闭店）与 Sunset Beach。
+        </div>
+        <div class="links">
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/explore/6a40bfb5000000001702fc3d?xsec_token=ABfDvJRB-Wjj8OpNYuqg4V2-LLJ0Y0x6IEVdxVD8IlHJg%3D&xsec_source=pc_search">📕 虾饭单帖</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=%E5%A4%8F%E5%A8%81%E5%A4%B7%20%E8%99%BE%E9%A5%AD%20Kahuku&source=web_search_result_notes">📕 Kahuku 虾饭</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time alert">15:30–17:30</span>
+          <span class="name">Kualoa Ranch 古兰尼牧场 2-Hour UTV Raptor</span>
+        </div>
+        <div class="sub">侏罗纪公园取景地自驾越野，<strong>14:45 前硬性签到</strong>。</div>
+        <div class="transit detail-only">
+          🚗 <strong>返程还车（17:45–19:05）</strong>：UTV 结束后在洗手间快速洗脸换干净衣服 → 自驾走 Likelike / H-3 回城（45–60 分钟），在 <strong>Kaneohe（Aloha Gas, 46-004 Kamehameha Hwy）顺路加满油</strong> → 导航 <code>349 Seaside Ave</code> 上 3F Enterprise 车位，拍视频后把钥匙投进 drop box。
+        </div>
+        <div class="links">
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=Kualoa+Ranch+49-560+Kamehameha+Hwy">📍 古兰尼牧场</a>
+          <a class="pill map detail-only" target="_blank" rel="noopener" href="https://maps.google.com/?q=349+Seaside+Ave+Honolulu+HI">📍 还车车库</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=%E5%8F%A4%E5%85%B0%E5%B0%BC%E7%89%A7%E5%9C%BA%20UTV&source=web_search_result_notes">📕 小红书笔记</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time meal">晚餐 19:30</span>
+          <span class="name">HIDE Sushi（Omakase，$120/人）</span>
+        </div>
+        <div class="sub">SKY Waikiki 19 楼暗门板前，高空夜景 + 现代江户前融合夏威夷食材（周日–周四营业，固定 19:30 场）。</div>
+        <div class="transit detail-only">
+          🚶 <strong>步行 2–3 分钟</strong>：从 <code>349 Seaside Ave</code> 还车楼出来直达 <code>2270 Kalakaua Ave</code>（19F）；吃完<strong>步行 8–10 分钟</strong>回 Hilton。
+        </div>
+        <div class="links">
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=SKY+Waikiki+2270+Kalakaua+Ave+Honolulu">📍 导航</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=%E5%A4%8F%E5%A8%81%E5%A4%B7%20HIDE%20Sushi%20omakase&source=web_search_result_notes">📕 小红书笔记</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 3 -->
+    <section class="card" id="day3">
+      <div class="day-header">
+        <h2 class="day-title">Day 3｜周四 12/10</h2>
+        <span class="day-tag">大岛火山一日往返 + 和牛烧肉</span>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time">08:55–18:55</span>
+          <span class="name">飞大岛 Hilo → 夏威夷火山国家公园（11:25–15:00）</span>
+        </div>
+        <div class="sub">Visitor Center（12/1 重开）→ 蒸汽口 → 火山口观景 → Nāhuku 熔岩隧道（<strong>12/10 正撞第 58 次喷发窗口！</strong>）。</div>
+        <div class="transit detail-only">
+          🚕 <strong>去程</strong>：06:25 酒店 M.A.C. 2-Go 拿早餐 → <strong>06:45 打 Uber</strong> 到 HNL T2（25–30 分钟，<strong>不托运</strong>）→ 08:55–09:55 飞 ITO。<br/>
+          🚗 <strong>大岛自驾</strong>：10:00 航站楼对面 Hertz ITO（<code>2355 Kekuanaoa St #15</code>）提车（跳过 Rainbow Falls）→ 沿 Hwy 11 上山 <strong>45–55 分钟</strong>入园（$30/车刷卡）。<br/>
+          ⏰ <strong>硬底线返程</strong>：<strong>15:00 撤离、最迟 15:15 出公园</strong> → 下山 50–65 分钟 → 沿 <strong>Kanoelehua Ave</strong> 顺路加油 → 16:45 还车（截止 17:30）→ 18:55–19:55 飞回 HNL。
+        </div>
+        <div class="tip detail-only">
+          🌋 06:00 查 USGS HVO：若当天正在喷发，全天守山顶 Uēkahuna / Kīlauea Overlook 看岩浆；Hōlei Sea Arch 已于 2026/9 坍塌，不必开到尽头。山顶冷且多雨，带防风外套。
+        </div>
+        <div class="links">
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=Kilauea+Visitor+Center+Hawaii+Volcanoes+National+Park">📍 火山游客中心</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=%E5%A4%A7%E5%B2%9B%20%E7%81%AB%E5%B1%B1%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD&source=web_search_result_notes">📕 火山公园</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time meal">午餐 12:30</span>
+          <span class="name">园内简餐（Iyasume 饭团 / Hilo Suisan Poke）</span>
+        </div>
+        <div class="sub">省下 1 小时在火山口边观景边吃，不耗时间等餐厅。</div>
+        <div class="transit detail-only">
+          🍙 06:30 步行 2 分钟在 Iyasume（<code>2427 Kuhio Ave</code>）买新鲜热饭团，或到 Hilo 提车后顺路 5 分钟买 <strong>Suisan Fish Market</strong>（<code>93 Lihiwai St</code>，09:00–15:00）/ 7-Eleven 热饭团。
+        </div>
+        <div class="links">
+          <a class="pill map detail-only" target="_blank" rel="noopener" href="https://maps.google.com/?q=Suisan+Fish+Market+93+Lihiwai+St+Hilo">📍 Suisan</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=Suisan%20Fish%20Market%20Hilo&source=web_search_result_notes">📕 Suisan 小红书</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time meal">晚餐 20:45</span>
+          <span class="name">Han no Daidokoro Waikiki（韩の台所 A5 和牛烧肉）</span>
+        </div>
+        <div class="sub">必点：牛舌拼盘 + A5 宫崎和牛；周四营业至 22:00（21:30 最后入座）。</div>
+        <div class="transit detail-only">
+          🚕 <strong>Uber（20–25 分钟）</strong>：19:55 抵 HNL 后直接打车回 Waikiki（<code>2380 Kuhio Ave #104</code>）。<br/>
+          🚶 <strong>步行 3 分钟</strong>：吃完沿 Kuhio Ave 走回 Hilton。
+        </div>
+        <div class="links">
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=Han+no+Daidokoro+Waikiki+2380+Kuhio+Ave">📍 导航</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=Han%20no%20Daidokoro%20%E5%A4%8F%E5%A8%81%E5%A4%B7&source=web_search_result_notes">📕 小红书笔记</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 4 -->
+    <section class="card" id="day4">
+      <div class="day-header">
+        <h2 class="day-title">Day 4｜周五 12/11</h2>
+        <span class="day-tag">钻石头 + 美食 + 烟花</span>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time alert">10:00–11:45</span>
+          <span class="name">Diamond Head 钻石头山徒步（10:30 前入园）</span>
+        </div>
+        <div class="sub">山顶全景俯瞰 Waikiki 海岸线，往返约 1.5–1.75 小时。</div>
+        <div class="transit detail-only">
+          🚕 <strong>Uber（12–15 分钟）</strong>：09:30 从酒店出发（若司机停隧道外需步行穿隧道 10–15 分钟）；<strong>下山后走出隧道到 Diamond Head Rd 再叫 Uber</strong>（坑内信号差）。
+        </div>
+        <div class="links">
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=Diamond+Head+State+Monument+Honolulu">📍 钻石头山</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=%E5%A4%8F%E5%A8%81%E5%A4%B7%20%E9%92%BB%E7%9F%B3%E5%A4%B4%E5%B1%B1&source=web_search_result_notes">📕 小红书笔记</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time meal">午餐 12:00</span>
+          <span class="name">Ono Seafood（Poke）+ Leonard's Bakery（热甜甜圈）</span>
+        </div>
+        <div class="sub">全岛头牌 Shoyu/Spicy Ahi Poke + 现炸 Malasada，紧邻钻石头零折返。</div>
+        <div class="transit detail-only">
+          🚕 <strong>Uber 5–8 分钟</strong>到 Ono Seafood（<code>747 Kapahulu Ave</code>，周五 09:00–16:00）→ 🚶 <strong>步行 3 分钟</strong>到 Leonard's（<code>933 Kapahulu Ave</code>）。
+        </div>
+        <div class="links">
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=Ono+Seafood+747+Kapahulu+Ave+Honolulu">📍 Ono Seafood</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=Ono%20Seafood%20%E5%A4%8F%E5%A8%81%E5%A4%B7&source=web_search_result_notes">📕 Ono 小红书</a>
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=Leonard%27s+Bakery+933+Kapahulu+Ave+Honolulu">📍 Leonard's</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=Leonards%20Bakery%20%E5%A4%8F%E5%A8%81%E5%A4%B7&source=web_search_result_notes">📕 Leonard's</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time">13:15–15:30</span>
+          <span class="name">Ala Moana Center 买伴手礼 → 回酒店休整</span>
+        </div>
+        <div class="sub">Honolulu Cookie / Big Island Candies 一站买齐。</div>
+        <div class="transit detail-only">
+          🚕 <strong>Uber 10 分钟</strong>到 Ala Moana Center → 逛完 <strong>Uber 10–12 分钟</strong>回 Hilton 休息换衣服。
+        </div>
+        <div class="links">
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=Ala+Moana+Center+Honolulu">📍 Ala Moana</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=Ala%20Moana%20%E4%BC%B4%E6%89%8B%E7%A4%BC%20%E5%A4%8F%E5%A8%81%E5%A4%B7&source=web_search_result_notes">📕 伴手礼攻略</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time meal">晚餐 17:30</span>
+          <span class="name">Monkeypod Kitchen Waikiki（海景夏威夷本土西餐）</span>
+        </div>
+        <div class="sub">招牌：百香果泡沫 Mai Tai、夏威夷果仁脆皮鬼头刀鱼、龙虾披萨。</div>
+        <div class="transit detail-only">
+          🚕 <strong>Uber 6–8 分钟</strong>（或步行 18–20 分钟）至 Outrigger Reef 一楼（<code>2169 Kalia Rd</code>）。
+        </div>
+        <div class="links">
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=Monkeypod+Kitchen+Waikiki+2169+Kalia+Rd">📍 导航</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=Monkeypod%20Kitchen%20Waikiki&source=web_search_result_notes">📕 小红书笔记</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <span class="time">19:45</span>
+          <span class="name">Waikiki 周五烟花（可选升级 19:00 Maitaʻi 海上烟花船）</span>
+        </div>
+        <div class="sub">冬季 19:45 准点燃放（5–10 分钟），收官之夜超浪漫。</div>
+        <div class="transit detail-only">
+          🚶 <strong>步行 5 分钟</strong>：19:15 吃完 Monkeypod 沿海边走到 Duke Kahanamoku Beach 看烟花 → 看完 Uber 6 分钟（或步行 20 分钟）回酒店。<br/>
+          ⛵ <em>若选海上烟花船</em>：Monkeypod 改 16:45 吃，18:20 步行 6 分钟到 Halekulani/Sheraton 后方沙滩登船（19:00–20:30，穿拖鞋涉水）。
+        </div>
+        <div class="links">
+          <a class="pill map" target="_blank" rel="noopener" href="https://maps.google.com/?q=Duke+Kahanamoku+Beach+Honolulu">📍 烟花沙滩</a>
+          <a class="pill xhs" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=%E5%A8%81%E5%9F%BA%E5%9F%BA%20%E5%91%A8%E4%BA%94%E7%83%9F%E8%8A%B1&source=web_search_result_notes">📕 周五烟花</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 5 -->
+    <section class="card" id="day5">
+      <div class="day-header">
+        <h2 class="day-title">Day 5｜周六 12/12</h2>
+        <span class="day-tag">返程</span>
+      </div>
+      <div class="item">
+        <div class="item-top">
+          <span class="time alert">05:15 出发</span>
+          <span class="name">Ming 08:00 飞 MCO｜Xinxin 另行飞回国内</span>
+        </div>
+        <div class="transit detail-only">
+          🚕 <strong>05:15 在酒店 Kuhio Ave 侧上 Uber</strong>（20–25 分钟到 HNL T2 Lobby 7；当天 04:00–08:30 Kalākaua 东段因赛事封路，Kuhio Ave 向西不封）→ <strong>USDA 农业检疫 X 光</strong> + TSA 安检 → Delta 07:15 截办 → 08:00 起飞。
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      更新于 2026.12.8 · 已通过多模型路况/营业时间/口碑交叉复核
+    </footer>
+  </main>
+
+  <script>
+    function setMode(mode) {
+      document.body.className = mode;
+      document.getElementById('btn-simple').classList.toggle('active', mode === 'simple');
+      document.getElementById('btn-detail').classList.toggle('active', mode === 'detail');
+    }
+  </script>
+</body>
+</html>
